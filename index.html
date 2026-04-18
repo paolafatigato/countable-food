@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food, Glorious Food! 🍎</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ROOT & RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:      #1A6B6B;
+  --teal-lt:   #D6EFEF;
+  --teal-mid:  #2E9090;
+  --green:     #2A7A2A;
+  --green-lt:  #D6EED6;
+  --green-mid: #3EA83E;
+  --orange:    #C45C00;
+  --orange-lt: #FDEBD0;
+  --orange-mid:#E07020;
+  --purple:    #5B2D8E;
+  --purple-lt: #EDE0F7;
+  --gold:      #8B6914;
+  --gold-lt:   #FEF9E7;
+  --cream:     #FDFAF5;
+  --paper:     #F7F3EC;
+  --dark:      #1A1A1A;
+  --mid:       #555;
+  --light:     #999;
+  --white:     #FFFFFF;
+  --radius:    16px;
+  --shadow:    0 4px 24px rgba(0,0,0,.10);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,.15);
+  --ff-head:   'Fredoka One', cursive;
+  --ff-body:   'Nunito', sans-serif;
+}
+
+body {
+  font-family: var(--ff-body);
+  background: var(--cream);
+  color: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   TOP NAV
+   ============================================================ */
+#topnav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--teal);
+  display: flex; align-items: center; gap: 0;
+  padding: 0 24px;
+  box-shadow: 0 2px 16px rgba(0,0,0,.25);
+}
+
+#topnav .brand {
+  font-family: var(--ff-head);
+  font-size: 1.35rem;
+  color: #fff;
+  white-space: nowrap;
+  padding-right: 24px;
+  border-right: 2px solid rgba(255,255,255,.25);
+  margin-right: 8px;
+}
+
+.nav-tab {
+  display: flex; align-items: center; gap: 6px;
+  padding: 16px 18px;
+  font-family: var(--ff-body);
+  font-weight: 700; font-size: .85rem;
+  color: rgba(255,255,255,.75);
+  cursor: pointer;
+  border: none; background: none;
+  border-bottom: 3px solid transparent;
+  transition: all .2s;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: #fff; background: rgba(255,255,255,.08); }
+.nav-tab.active { color: #fff; border-bottom-color: #7EDFB4; }
+.nav-tab .tab-emoji { font-size: 1.1rem; }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section { display: none; padding: 32px 24px 60px; max-width: 960px; margin: 0 auto; }
+.section.active { display: block; }
+
+.section-title {
+  font-family: var(--ff-head);
+  font-size: 2rem;
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+.section-sub {
+  color: var(--mid); font-size: 1rem; margin-bottom: 32px;
+  font-style: italic;
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+.hero {
+  background: linear-gradient(135deg, var(--teal) 0%, #2E9090 50%, #1A8050 100%);
+  border-radius: 24px;
+  padding: 48px 40px;
+  color: #fff;
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "🍎🥕🥛🍞🧀🥚🥦🍋🧃🥫🫙🍶";
+  position: absolute; top: -10px; right: -20px;
+  font-size: 3rem; letter-spacing: 8px;
+  opacity: .15; line-height: 2;
+  width: 340px; word-break: break-all;
+}
+.hero h1 { font-family: var(--ff-head); font-size: 2.6rem; margin-bottom: 12px; }
+.hero p  { font-size: 1.1rem; opacity: .9; max-width: 520px; line-height: 1.6; }
+
+.cards-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px; margin-bottom: 32px;
+}
+.home-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  border-top: 5px solid transparent;
+  text-align: center;
+}
+.home-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.home-card .card-icon { font-size: 2.4rem; margin-bottom: 12px; }
+.home-card h3 { font-family: var(--ff-head); font-size: 1.1rem; margin-bottom: 6px; }
+.home-card p  { font-size: .85rem; color: var(--mid); line-height: 1.4; }
+
+/* ============================================================
+   SHARED GAME COMPONENTS
+   ============================================================ */
+.game-box {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+.game-box h2 {
+  font-family: var(--ff-head);
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  border: none; border-radius: 50px;
+  font-family: var(--ff-body); font-weight: 700; font-size: .95rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn:active { transform: translateY(0); }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-green   { background: var(--green); color: #fff; }
+.btn-orange  { background: var(--orange); color: #fff; }
+.btn-purple  { background: var(--purple); color: #fff; }
+.btn-gold    { background: var(--gold); color: #fff; }
+.btn-outline { background: transparent; border: 2px solid var(--teal); color: var(--teal); }
+.btn-sm { padding: 8px 16px; font-size: .85rem; }
+.btn-lg { padding: 16px 36px; font-size: 1.1rem; }
+
+.score-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--gold-lt);
+  color: var(--gold);
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: .9rem;
+}
+
+.tag-c { background: var(--green-lt); color: var(--green); font-weight: 700;
+  padding: 3px 10px; border-radius: 50px; font-size: .8rem; }
+.tag-u { background: var(--orange-lt); color: var(--orange); font-weight: 700;
+  padding: 3px 10px; border-radius: 50px; font-size: .8rem; }
+
+.feedback-ok  { color: var(--green);  font-weight: 700; animation: pop .3s; }
+.feedback-no  { color: #c0392b; font-weight: 700; animation: shake .3s; }
+@keyframes pop   { 0%{transform:scale(1)} 50%{transform:scale(1.3)} 100%{transform:scale(1)} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+.progress-bar { height: 8px; background: #eee; border-radius: 50px; margin: 12px 0; }
+.progress-fill { height: 100%; border-radius: 50px; background: var(--green-mid);
+  transition: width .4s ease; }
+
+/* ============================================================
+   GAME 1 — GUESS MY RULE
+   ============================================================ */
+.rule-container {
+  display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px;
+  align-items: start;
+}
+.rule-col {
+  border: 3px dashed #ccc;
+  border-radius: var(--radius);
+  min-height: 280px;
+  padding: 16px;
+  transition: all .2s;
+}
+.rule-col.revealed-c { border-color: var(--green); background: var(--green-lt); border-style: solid; }
+.rule-col.revealed-u { border-color: var(--orange); background: var(--orange-lt); border-style: solid; }
+.rule-col.drag-over  { border-color: var(--teal); background: var(--teal-lt); }
+
+.rule-col-header {
+  text-align: center; font-family: var(--ff-head); font-size: 1.8rem;
+  margin-bottom: 12px; padding-bottom: 12px;
+  border-bottom: 2px solid rgba(0,0,0,.1);
+}
+
+.rule-word-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.rule-word-pile {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 8px;
+}
+
+.word-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--white);
+  border: 2px solid #ddd;
+  border-radius: 50px;
+  padding: 6px 14px;
+  font-weight: 700; font-size: .9rem;
+  cursor: grab;
+  transition: all .2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  user-select: none;
+}
+.word-chip:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: var(--shadow); }
+.word-chip.dragging { opacity: .5; }
+.word-chip.chip-c { border-color: var(--green); background: var(--green-lt); }
+.word-chip.chip-u { border-color: var(--orange); background: var(--orange-lt); }
+
+.reveal-overlay {
+  background: var(--teal);
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  border-radius: var(--radius);
+  font-family: var(--ff-head);
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   GAME 2 — CONTAINER MATCH
+   ============================================================ */
+.match-question {
+  text-align: center; margin-bottom: 24px;
+}
+.match-question .food-display {
+  font-size: 5rem; margin-bottom: 8px;
+  animation: bounceIn .4s;
+}
+.match-question .food-name {
+  font-family: var(--ff-head); font-size: 1.8rem; color: var(--teal);
+}
+@keyframes bounceIn {
+  0%{transform:scale(0.5);opacity:0} 80%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1}
+}
+
+.choices-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+  max-width: 500px; margin: 0 auto;
+}
+.choice-btn {
+  background: var(--paper);
+  border: 3px solid #ddd;
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--ff-body); font-weight: 700; font-size: 1rem;
+  transition: all .2s;
+}
+.choice-btn:hover { border-color: var(--teal); background: var(--teal-lt); }
+.choice-btn .choice-emoji { font-size: 2rem; display: block; margin-bottom: 4px; }
+.choice-btn.correct { border-color: var(--green); background: var(--green-lt); color: var(--green); }
+.choice-btn.wrong   { border-color: #c0392b; background: #FDEDEC; color: #c0392b; }
+.choice-btn.disabled { cursor: default; pointer-events: none; }
+
+/* ============================================================
+   GAME 3 — GRAMMAR BLITZ
+   ============================================================ */
+.sentence-area {
+  font-size: 1.25rem;
+  line-height: 2.2;
+  margin-bottom: 20px;
+}
+.gap-blank {
+  display: inline-block;
+  min-width: 100px;
+  border-bottom: 3px solid var(--teal);
+  margin: 0 6px;
+  text-align: center;
+  font-weight: 800;
+  color: var(--teal);
+}
+.word-options {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0;
+}
+.opt-chip {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-family: var(--ff-body); font-weight: 700; font-size: .95rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.opt-chip:hover { background: var(--teal-mid); transform: translateY(-2px); }
+.opt-chip.used { background: #ccc; cursor: default; pointer-events: none; }
+.opt-chip.selected-correct { background: var(--green); }
+.opt-chip.selected-wrong   { background: #c0392b; animation: shake .3s; }
+
+.grammar-rule-box {
+  background: var(--teal-lt);
+  border-left: 5px solid var(--teal);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  font-size: .95rem;
+  line-height: 1.7;
+}
+.grammar-rule-box strong { color: var(--teal); }
+
+/* ============================================================
+   GAME 4 — MEMORY MATCH
+   ============================================================ */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0 auto;
+  max-width: 600px;
+}
+.mem-card {
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  perspective: 600px;
+}
+.mem-card-inner {
+  width: 100%; height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .4s;
+}
+.mem-card.flipped .mem-card-inner { transform: rotateY(180deg); }
+.mem-card.matched { opacity: .6; pointer-events: none; }
+.mem-card-front, .mem-card-back {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 6px;
+  border: 3px solid #ddd;
+  font-size: .85rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px;
+}
+.mem-card-front {
+  background: var(--teal);
+  color: #fff;
+  font-family: var(--ff-head);
+  font-size: 1.8rem;
+}
+.mem-card-back {
+  background: var(--white);
+  transform: rotateY(180deg);
+}
+.mem-card-back .mem-emoji { font-size: 2rem; }
+.mem-card-back .mem-label { font-size: .78rem; color: var(--mid); }
+.mem-card.matched .mem-card-back { background: var(--green-lt); border-color: var(--green); }
+
+/* ============================================================
+   CARD PRINTER — SCREEN
+   ============================================================ */
+#section-printer .printer-layout {
+  display: grid; grid-template-columns: 300px 1fr; gap: 24px;
+  align-items: start;
+}
+
+.printer-sidebar {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  position: sticky; top: 80px;
+}
+.printer-sidebar h3 {
+  font-family: var(--ff-head); font-size: 1.2rem; margin-bottom: 16px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--teal-lt);
+  color: var(--teal);
+}
+
+.cat-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+}
+.cat-tab {
+  padding: 6px 14px;
+  border-radius: 50px;
+  border: 2px solid #ddd;
+  font-family: var(--ff-body); font-weight: 700; font-size: .8rem;
+  cursor: pointer;
+  background: #fff;
+  transition: all .2s;
+}
+.cat-tab.active { border-color: var(--teal); background: var(--teal); color: #fff; }
+
+.card-list {
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 6px;
+  margin-bottom: 16px;
+}
+.card-list::-webkit-scrollbar { width: 6px; }
+.card-list::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 3px; }
+.card-list::-webkit-scrollbar-thumb { background: var(--teal-lt); border-radius: 3px; }
+
+.card-pick-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all .15s;
+  user-select: none;
+}
+.card-pick-item:hover { background: var(--paper); }
+.card-pick-item.selected { background: var(--teal-lt); border-color: var(--teal); }
+.card-pick-item .pi-emoji { font-size: 1.4rem; }
+.card-pick-item .pi-name { font-weight: 700; font-size: .9rem; flex: 1; }
+.card-pick-item .pi-tag  { font-size: .75rem; }
+.card-pick-checkbox {
+  width: 18px; height: 18px;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .7rem; color: #fff;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.card-pick-item.selected .card-pick-checkbox {
+  background: var(--teal); border-color: var(--teal);
+}
+
+.sel-controls {
+  display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+}
+
+.printer-main h3 {
+  font-family: var(--ff-head); font-size: 1.3rem;
+  color: var(--teal); margin-bottom: 4px;
+}
+.printer-main .sub { color: var(--mid); font-size: .9rem; margin-bottom: 16px; }
+
+/* ── PRINT PREVIEW ── */
+.print-preview {
+  display: flex; flex-direction: column; gap: 24px;
+}
+
+.preview-page {
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+  position: relative;
+}
+.preview-page::before {
+  content: attr(data-label);
+  position: absolute; top: 8px; right: 12px;
+  font-size: .75rem; color: var(--light);
+  font-style: italic;
+}
+.preview-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* ── SCREEN CARD ── */
+.printable-card {
+  border-radius: 12px;
+  border: 3px solid #ddd;
+  padding: 16px 12px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  gap: 6px;
+  aspect-ratio: 5/6;
+  transition: transform .15s;
+}
+.printable-card:hover { transform: scale(1.02); }
+.printable-card .pc-emoji { font-size: 2.8rem; line-height: 1; }
+.printable-card .pc-name  {
+  font-family: var(--ff-head); font-size: 1rem;
+  color: var(--dark); line-height: 1.2;
+}
+.printable-card .pc-sub   { font-size: .7rem; color: var(--mid); }
+.printable-card .pc-tag   { font-size: .7rem; font-weight: 800;
+  padding: 2px 8px; border-radius: 50px; margin-top: 2px; }
+
+.pc-type-c   { border-color: var(--green); background: var(--green-lt); }
+.pc-type-c .pc-tag { background: var(--green); color: #fff; }
+.pc-type-u   { border-color: var(--orange); background: var(--orange-lt); }
+.pc-type-u .pc-tag { background: var(--orange); color: #fff; }
+.pc-type-con { border-color: var(--purple); background: var(--purple-lt); }
+.pc-type-con .pc-tag { background: var(--purple); color: #fff; }
+.pc-type-por { border-color: var(--teal); background: var(--teal-lt); }
+.pc-type-por .pc-tag { background: var(--teal); color: #fff; }
+
+.empty-preview {
+  text-align: center; padding: 60px 20px;
+  color: var(--light); font-size: 1rem;
+}
+.empty-preview .ep-icon { font-size: 4rem; margin-bottom: 12px; }
+
+.print-controls {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 16px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.sel-count {
+  font-weight: 700; color: var(--teal);
+  margin-right: auto;
+}
+
+/* ============================================================
+   PRINT STYLES  ← the magic
+   ============================================================ */
+#print-area { display: none; }
+
+@media print {
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body > *:not(#print-area) { display: none !important; }
+  #print-area { display: block !important; }
+
+  #print-area .print-page {
+    width: 210mm;
+    height: 297mm;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 8mm;
+    padding: 12mm;
+    box-sizing: border-box;
+    page-break-after: always;
+    page-break-inside: avoid;
+    background: white;
+  }
+
+  #print-area .print-page:last-child { page-break-after: auto; }
+
+  #print-area .print-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    border: 3px solid #ddd;
+    padding: 6px 4px;
+    gap: 2px;
+    break-inside: avoid;
+  }
+
+  #print-area .print-card .pc-emoji { font-size: 40px; line-height: 1; display: block; }
+  #print-area .print-card .pc-name  { font-family: 'Fredoka One', cursive; font-size: 14px; line-height: 1.1; display: block; }
+  #print-area .print-card .pc-sub   { font-family: 'Nunito', sans-serif; font-size: 11px; color: #666; display: block; }
+  #print-area .print-card .pc-tag   { font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 800;
+    padding: 2px 8px; border-radius: 50px; display: block; margin-top: 4px; }
+  #print-area .print-card .pc-example { font-family: 'Nunito', sans-serif; font-size: 10px; color: #555;
+    font-style: italic; display: block; margin-top: 2px; }
+
+  /* colours preserved in print */
+  #print-area .pc-type-c   { background: white !important; border-color: #2A7A2A !important; }
+  #print-area .pc-type-c .pc-tag { background: #2A7A2A !important; color: white !important; }
+  #print-area .pc-type-u   { background: white !important; border-color: #C45C00 !important; }
+  #print-area .pc-type-u .pc-tag { background: #C45C00 !important; color: white !important; }
+  #print-area .pc-type-con { background: white !important; border-color: #5B2D8E !important; }
+  #print-area .pc-type-con .pc-tag { background: #5B2D8E !important; color: white !important; }
+  #print-area .pc-type-por { background: white !important; border-color: #1A6B6B !important; }
+  #print-area .pc-type-por .pc-tag { background: #1A6B6B !important; color: white !important; }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 720px) {
+  #section-printer .printer-layout { grid-template-columns: 1fr; }
+  .printer-sidebar { position: static; }
+  .preview-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .memory-grid { grid-template-columns: repeat(3, 1fr); }
+  .rule-container { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+.mt-8 { margin-top: 8px; } .mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; } .mb-8 { margin-bottom: 8px; }
+.flex { display: flex; } .flex-wrap { flex-wrap: wrap; }
+.gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-16 { gap: 16px; }
+.align-center { align-items: center; }
+.text-center { text-align: center; }
+.bold { font-weight: 800; }
+
+.result-panel {
+  display: none;
+  background: var(--gold-lt);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 24px; text-align: center;
+  margin-top: 20px;
+}
+.result-panel.show { display: block; animation: pop .4s; }
+.result-panel .big-score { font-family: var(--ff-head); font-size: 3rem; color: var(--gold); }
+
+/* section divider */
+.divider { height: 2px; background: var(--paper); border-radius: 1px; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav id="topnav">
+  <div class="brand">🍎 Food, Glorious Food!</div>
+  <button class="nav-tab active" onclick="showSection('home')">
+    <span class="tab-emoji">🏠</span> Home
+  </button>
+  <button class="nav-tab" onclick="showSection('guess')">
+    <span class="tab-emoji">🤔</span> Guess My Rule
+  </button>
+  <button class="nav-tab" onclick="showSection('containers')">
+    <span class="tab-emoji">🫙</span> Container Match
+  </button>
+  <button class="nav-tab" onclick="showSection('grammar')">
+    <span class="tab-emoji">📝</span> Grammar Blitz
+  </button>
+  <button class="nav-tab" onclick="showSection('memory')">
+    <span class="tab-emoji">🃏</span> Memory
+  </button>
+  <button class="nav-tab" onclick="showSection('printer')">
+    <span class="tab-emoji">🖨️</span> Card Printer
+  </button>
+</nav>
+
+<!-- ============================================================
+     HOME
+     ============================================================ -->
+<section id="section-home" class="section active">
+  <div class="hero">
+    <h1>Food, Glorious Food! 🍎</h1>
+    <p>Learn countable & uncountable nouns, containers, portions and healthy eating — then print your own flashcards!</p>
+  </div>
+  <div class="cards-grid">
+    <div class="home-card" style="border-top-color:var(--teal)" onclick="showSection('guess')">
+      <div class="card-icon">🤔</div>
+      <h3>Guess My Rule!</h3>
+      <p>Can you find the pattern? Sort foods into the right columns.</p>
+    </div>
+    <div class="home-card" style="border-top-color:var(--purple)" onclick="showSection('containers')">
+      <div class="card-icon">🫙</div>
+      <h3>Container Match</h3>
+      <p>Which container goes with which food? Race against the clock!</p>
+    </div>
+    <div class="home-card" style="border-top-color:var(--green)" onclick="showSection('grammar')">
+      <div class="card-icon">📝</div>
+      <h3>Grammar Blitz</h3>
+      <p>some, any, much, many... choose the right word for each sentence.</p>
+    </div>
+    <div class="home-card" style="border-top-color:var(--orange)" onclick="showSection('memory')">
+      <div class="card-icon">🃏</div>
+      <h3>Memory Match</h3>
+      <p>Flip the cards and find matching pairs of containers and foods.</p>
+    </div>
+    <div class="home-card" style="border-top-color:var(--gold)" onclick="showSection('printer')">
+      <div class="card-icon">🖨️</div>
+      <h3>Card Printer</h3>
+      <p>Choose your cards and print a beautiful A4 sheet — 6 cards per page!</p>
+    </div>
+  </div>
+  <div class="game-box">
+    <p style="font-size:.95rem;color:var(--mid);line-height:1.7;">
+      <strong style="color:var(--teal)">Level:</strong> A2 (CEFR) ·
+      <strong style="color:var(--teal)">Class:</strong> 2ª Media ·
+      <strong style="color:var(--teal)">Vocabulary:</strong> Countable & Uncountable · Containers · Portions ·
+      <strong style="color:var(--teal)">Grammar:</strong> a/an · some · any · much · many ·
+      <strong style="color:var(--teal)">CLIL:</strong> Science – Healthy Eating
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================
+     GAME 1 — GUESS MY RULE
+     ============================================================ -->
+<section id="section-guess" class="section">
+  <h1 class="section-title">🤔 Guess My Rule!</h1>
+  <p class="section-sub">The teacher adds words to two mystery columns. Can you guess the rule?</p>
+
+  <div class="game-box">
+    <div class="flex align-center gap-16 flex-wrap mb-8" style="margin-bottom:16px">
+      <div class="score-badge">⭐ Score: <span id="guess-score">0</span></div>
+      <button class="btn btn-primary btn-sm" onclick="addNextWord()">➕ Add next word</button>
+      <button class="btn btn-outline btn-sm" onclick="revealRule()">💡 Reveal rule</button>
+      <button class="btn btn-sm" style="background:#eee;color:#555" onclick="resetGuess()">🔄 Reset</button>
+    </div>
+
+    <div style="display:none" id="guess-prompt" class="grammar-rule-box" style="margin-bottom:16px">
+      <strong>Can you guess the rule?</strong> Look at the two columns. What is the difference?
+    </div>
+
+    <div class="rule-container">
+      <!-- Column LEFT -->
+      <div class="rule-col" id="col-c"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="dropWord(event,'c')">
+        <div class="rule-col-header" id="col-c-header">?</div>
+        <div class="rule-word-list" id="list-c"></div>
+      </div>
+
+      <!-- Middle: words to classify (student drag mode) -->
+      <div class="rule-word-pile" id="word-pile" style="min-width:80px"></div>
+
+      <!-- Column RIGHT -->
+      <div class="rule-col" id="col-u"
+           ondragover="event.preventDefault();this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="dropWord(event,'u')">
+        <div class="rule-col-header" id="col-u-header">?</div>
+        <div class="rule-word-list" id="list-u"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px" id="student-mode-area">
+      <div class="divider"></div>
+      <p style="font-weight:700;color:var(--teal);margin-bottom:10px">🎮 Student mode: drag words to the correct column!</p>
+      <div class="flex flex-wrap gap-8" id="student-words"></div>
+      <div id="guess-feedback" style="margin-top:12px;min-height:24px"></div>
+    </div>
+  </div>
+
+  <div class="result-panel" id="guess-result">
+    <div class="big-score">🎉 <span id="guess-final-score">0</span>/10</div>
+    <p style="margin-top:8px;font-size:1.1rem">Great job sorting the foods!</p>
+    <button class="btn btn-primary mt-16" onclick="resetGuess()">Play again</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     GAME 2 — CONTAINER MATCH
+     ============================================================ -->
+<section id="section-containers" class="section">
+  <h1 class="section-title">🫙 Container Match</h1>
+  <p class="section-sub">Choose the correct container for each food. How many can you get right?</p>
+
+  <div class="game-box">
+    <div class="flex align-center gap-16 flex-wrap" style="margin-bottom:20px">
+      <div class="score-badge">⭐ <span id="cont-score">0</span> / <span id="cont-total">0</span></div>
+      <div class="progress-bar" style="flex:1;min-width:120px">
+        <div class="progress-fill" id="cont-progress" style="width:0%"></div>
+      </div>
+      <button class="btn btn-purple btn-sm" onclick="resetContainers()">🔄 New game</button>
+    </div>
+
+    <div class="match-question">
+      <div class="food-display" id="cont-emoji">🥫</div>
+      <div class="food-name" id="cont-food-name">Loading...</div>
+      <p style="color:var(--mid);margin-top:4px;font-size:.95rem">Which container? Choose the best one:</p>
+    </div>
+
+    <div class="choices-grid" id="cont-choices"></div>
+    <div id="cont-feedback" style="text-align:center;margin-top:16px;min-height:28px;font-size:1.1rem"></div>
+  </div>
+
+  <div class="result-panel" id="cont-result">
+    <div class="big-score" id="cont-result-score">0/10</div>
+    <p id="cont-result-msg" style="margin-top:8px;font-size:1.1rem"></p>
+    <button class="btn btn-purple mt-16" onclick="resetContainers()">Play again</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     GAME 3 — GRAMMAR BLITZ
+     ============================================================ -->
+<section id="section-grammar" class="section">
+  <h1 class="section-title">📝 Grammar Blitz</h1>
+  <p class="section-sub">Choose the right word: a · an · some · any · much · many · a lot of</p>
+
+  <div class="grammar-rule-box">
+    <strong>Quick reminder:</strong> Use <strong>a/an</strong> with singular countable nouns ·
+    <strong>some</strong> in positive sentences ·
+    <strong>any</strong> in negative sentences and questions ·
+    <strong>much</strong> with uncountable nouns (neg./questions) ·
+    <strong>many</strong> with countable nouns (neg./questions) ·
+    <strong>a lot of</strong> with both, in positive sentences
+  </div>
+
+  <div class="game-box">
+    <div class="flex align-center gap-16 flex-wrap" style="margin-bottom:20px">
+      <div class="score-badge">⭐ <span id="gram-score">0</span> / <span id="gram-total">0</span></div>
+      <div class="progress-bar" style="flex:1;min-width:120px">
+        <div class="progress-fill" id="gram-progress" style="width:0%"></div>
+      </div>
+      <button class="btn btn-green btn-sm" onclick="resetGrammar()">🔄 New game</button>
+    </div>
+
+    <div style="font-size:.85rem;color:var(--mid);margin-bottom:16px">
+      Question <span id="gram-qnum">1</span> of <span id="gram-qtotal">15</span>
+    </div>
+
+    <div class="sentence-area" id="gram-sentence"></div>
+    <div class="word-options" id="gram-options"></div>
+    <div id="gram-feedback" style="margin-top:12px;min-height:24px;font-size:1rem"></div>
+    <div id="gram-explanation" style="margin-top:8px;font-size:.9rem;color:var(--mid);font-style:italic;display:none"></div>
+  </div>
+
+  <div class="result-panel" id="gram-result">
+    <div class="big-score" id="gram-result-score">0/15</div>
+    <p id="gram-result-msg" style="margin-top:8px;font-size:1.1rem"></p>
+    <button class="btn btn-green mt-16" onclick="resetGrammar()">Try again</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     GAME 4 — MEMORY
+     ============================================================ -->
+<section id="section-memory" class="section">
+  <h1 class="section-title">🃏 Memory Match</h1>
+  <p class="section-sub">Find matching pairs: container word ↔ food that goes in it. Click to flip!</p>
+
+  <div class="game-box">
+    <div class="flex align-center gap-16 flex-wrap" style="margin-bottom:20px">
+      <div class="score-badge">🃏 Pairs: <span id="mem-pairs">0</span>/8</div>
+      <div class="score-badge">🔄 Moves: <span id="mem-moves">0</span></div>
+      <button class="btn btn-orange btn-sm" onclick="initMemory()">🔄 New game</button>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div id="mem-feedback" style="text-align:center;margin-top:16px;min-height:24px;font-size:1rem"></div>
+  </div>
+
+  <div class="result-panel" id="mem-result">
+    <div class="big-score">🎉 You won!</div>
+    <p style="margin-top:8px">Completed in <span id="mem-final-moves">0</span> moves</p>
+    <button class="btn btn-orange mt-16" onclick="initMemory()">Play again</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     CARD PRINTER
+     ============================================================ -->
+<section id="section-printer" class="section">
+  <h1 class="section-title">🖨️ Card Printer</h1>
+  <p class="section-sub">Select the cards you want, then click Print — 6 cards per A4 page, ready to cut!</p>
+
+  <div class="printer-layout">
+    <!-- SIDEBAR -->
+    <div class="printer-sidebar">
+      <h3>Choose cards</h3>
+
+      <div class="cat-tabs" id="cat-tabs">
+        <button class="cat-tab active" onclick="setCat('all')">All</button>
+        <button class="cat-tab" onclick="setCat('c')">🟢 Countable</button>
+        <button class="cat-tab" onclick="setCat('u')">🟠 Uncountable</button>
+        <button class="cat-tab" onclick="setCat('con')">🟣 Containers</button>
+        <button class="cat-tab" onclick="setCat('por')">🔵 Portions</button>
+      </div>
+
+      <div class="sel-controls">
+        <button class="btn btn-sm btn-outline" onclick="selectAll()">Select all</button>
+        <button class="btn btn-sm" style="background:#eee;color:#555" onclick="selectNone()">Clear</button>
+      </div>
+
+      <div class="card-list" id="card-list"></div>
+
+      <div style="border-top:2px solid var(--teal-lt);padding-top:12px;margin-top:4px">
+        <div style="font-size:.85rem;color:var(--mid);margin-bottom:8px">
+          <strong id="sel-count-sidebar">0</strong> cards selected
+          → <strong id="pages-count">0</strong> page(s)
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="printCards()">
+          🖨️ Print cards
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN PREVIEW -->
+    <div class="printer-main">
+      <div class="print-controls">
+        <span class="sel-count">📋 <span id="sel-count-top">0</span> cards selected</span>
+        <button class="btn btn-primary btn-sm" onclick="selectAll()">Select all</button>
+        <button class="btn btn-sm" style="background:#eee;color:#555;border-radius:50px;padding:8px 16px;font-weight:700;border:none;cursor:pointer" onclick="selectNone()">Clear</button>
+        <button class="btn btn-primary" onclick="printCards()">🖨️ Print</button>
+      </div>
+      <h3>Print preview</h3>
+      <p class="sub">Cards are arranged in groups of 6 (2 columns × 3 rows) per A4 page</p>
+      <div class="print-preview" id="print-preview">
+        <div class="empty-preview">
+          <div class="ep-icon">🃏</div>
+          <p>Select some cards on the left to see a preview</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HIDDEN PRINT AREA (only visible during @media print)
+     ============================================================ -->
+<div id="print-area"></div>
+
+<script>
+// ============================================================
+//  DATA
+// ============================================================
+const FOODS_C = [
+  { emoji:"🍎", name:"apple",       sub:"an apple / apples" },
+  { emoji:"🍌", name:"banana",      sub:"a banana / bananas" },
+  { emoji:"🥚", name:"egg",         sub:"an egg / eggs" },
+  { emoji:"🥕", name:"carrot",      sub:"a carrot / carrots" },
+  { emoji:"🥔", name:"potato",      sub:"a potato / potatoes" },
+  { emoji:"🍅", name:"tomato",      sub:"a tomato / tomatoes" },
+  { emoji:"🫑", name:"pepper",      sub:"a pepper / peppers" },
+  { emoji:"🍓", name:"strawberry",  sub:"a strawberry / strawberries" },
+  { emoji:"🍋", name:"lemon",       sub:"a lemon / lemons" },
+  { emoji:"🍊", name:"orange",      sub:"an orange / oranges" },
+  { emoji:"🥦", name:"broccoli",    sub:"a head of broccoli" },
+  { emoji:"🧅", name:"onion",       sub:"an onion / onions" },
+  { emoji:"🍇", name:"grapes",      sub:"a grape / grapes" },
+  { emoji:"🥒", name:"cucumber",    sub:"a cucumber / cucumbers" },
+  { emoji:"🍄", name:"mushroom",    sub:"a mushroom / mushrooms" },
+  { emoji:"🍪", name:"biscuit",     sub:"a biscuit / biscuits" },
+  { emoji:"🥪", name:"sandwich",    sub:"a sandwich / sandwiches" },
+  { emoji:"🥑", name:"avocado",     sub:"an avocado / avocados" },
+  { emoji:"🫛", name:"pea",         sub:"a pea / peas" },
+  { emoji:"🍒", name:"cherry",      sub:"a cherry / cherries" },
+  { emoji:"🍐", name:"pear",        sub:"a pear / pears" },
+  { emoji:"🫘", name:"bean",        sub:"a bean / beans" },
+  { emoji:"🥗", name:"salad",       sub:"a salad / salads" },
+  { emoji:"🍑", name:"peach",       sub:"a peach / peaches" },
+];
+
+const FOODS_U = [
+  { emoji:"🥛", name:"milk",        sub:"some milk / a carton of milk" },
+  { emoji:"💧", name:"water",       sub:"some water / a bottle of water" },
+  { emoji:"🍞", name:"bread",       sub:"some bread / a loaf of bread" },
+  { emoji:"🍚", name:"rice",        sub:"some rice / a bag of rice" },
+  { emoji:"🍝", name:"pasta",       sub:"some pasta / a packet of pasta" },
+  { emoji:"🧂", name:"salt",        sub:"some salt / a pinch of salt" },
+  { emoji:"🍬", name:"sugar",       sub:"some sugar / a bag of sugar" },
+  { emoji:"🧈", name:"butter",      sub:"some butter / a tub of butter" },
+  { emoji:"🫒", name:"olive oil",   sub:"some oil / a bottle of olive oil" },
+  { emoji:"🧀", name:"cheese",      sub:"some cheese / a piece of cheese" },
+  { emoji:"🥩", name:"meat",        sub:"some meat / a kilo of meat" },
+  { emoji:"🐟", name:"fish",        sub:"some fish / a tin of fish" },
+  { emoji:"🌾", name:"flour",       sub:"some flour / a bag of flour" },
+  { emoji:"🍯", name:"honey",       sub:"some honey / a jar of honey" },
+  { emoji:"☕", name:"coffee",      sub:"some coffee / a cup of coffee" },
+  { emoji:"🍵", name:"tea",         sub:"some tea / a cup of tea" },
+  { emoji:"🍫", name:"chocolate",   sub:"some chocolate / a bar of chocolate" },
+  { emoji:"🧃", name:"juice",       sub:"some juice / a carton of juice" },
+];
+
+const CONTAINERS = [
+  { emoji:"🍶", name:"a bottle of",  sub:"water · oil · milk · juice",       example:"a bottle of olive oil" },
+  { emoji:"🧃", name:"a carton of",  sub:"milk · juice · soup · cream",       example:"a carton of orange juice" },
+  { emoji:"🥫", name:"a tin of",     sub:"tomatoes · tuna · chickpeas",       example:"a tin of tuna" },
+  { emoji:"🥫", name:"a can of",     sub:"fizzy drink · soup · beer",         example:"a can of tomato soup" },
+  { emoji:"🫙", name:"a jar of",     sub:"honey · jam · peanut butter",       example:"a jar of strawberry jam" },
+  { emoji:"📦", name:"a packet of",  sub:"pasta · biscuits · crisps · rice",  example:"a packet of spaghetti" },
+  { emoji:"🎒", name:"a bag of",     sub:"flour · sugar · potatoes · nuts",   example:"a bag of wholemeal flour" },
+  { emoji:"📫", name:"a box of",     sub:"cereal · eggs · tea bags",          example:"a box of cornflakes" },
+  { emoji:"☕", name:"a cup of",     sub:"tea · coffee · sugar (recipe)",     example:"a cup of green tea" },
+  { emoji:"🥣", name:"a bowl of",    sub:"cereal · soup · pasta · salad",     example:"a bowl of minestrone" },
+  { emoji:"🍨", name:"a tub of",     sub:"ice cream · yoghurt · hummus",      example:"a tub of Greek yoghurt" },
+  { emoji:"🪥", name:"a tube of",    sub:"tomato purée · cream cheese",       example:"a tube of tomato purée" },
+];
+
+const PORTIONS = [
+  { emoji:"🔪", name:"a slice of",    sub:"bread · pizza · cake · cheese",    example:"a slice of wholemeal bread" },
+  { emoji:"🍰", name:"a piece of",    sub:"fruit · cake · cheese · chocolate",example:"a piece of dark chocolate" },
+  { emoji:"🍞", name:"a loaf of",     sub:"bread · banana bread",             example:"a loaf of brown bread" },
+  { emoji:"🌿", name:"a bunch of",    sub:"grapes · bananas · carrots · herbs",example:"a bunch of fresh basil" },
+  { emoji:"🤏", name:"a pinch of",    sub:"salt · pepper · chilli · spices",  example:"a pinch of sea salt" },
+  { emoji:"✊", name:"a handful of",  sub:"nuts · raisins · spinach · seeds", example:"a handful of walnuts" },
+  { emoji:"🥄", name:"a spoonful of", sub:"sugar · honey · peanut butter",    example:"a spoonful of honey" },
+  { emoji:"⚖️", name:"a kilo of",    sub:"pasta · meat · cheese · potatoes", example:"a kilo of wholegrain pasta" },
+  { emoji:"🧴", name:"a litre of",    sub:"water · milk · oil",               example:"a litre of mineral water" },
+  { emoji:"🍽️", name:"a portion of", sub:"pasta · rice · salad · veg",       example:"a portion of brown rice" },
+];
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  // find the matching tab by its onclick
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'"+id+"'"))
+      t.classList.add('active');
+  });
+
+  // init games on first visit
+  if (id === 'containers' && !containersInited) initContainers();
+  if (id === 'grammar'    && !grammarInited)    initGrammar();
+  if (id === 'memory'     && !memoryInited)     initMemory();
+  if (id === 'guess'      && !guessInited)      initGuess();
+  if (id === 'printer'    && !printerInited)    initPrinter();
+}
+
+// ============================================================
+//  GAME 1 — GUESS MY RULE
+// ============================================================
+let guessInited = false;
+let teacherWords = [], teacherIdx = 0, guessScore = 0;
+let studentQueue = [], studentCorrect = 0, studentAttempted = 0;
+
+const GUESS_C = ["apple","banana","egg","carrot","potato","tomato","strawberry","lemon","orange","mushroom","biscuit","sandwich","avocado","pear","bean"];
+const GUESS_U = ["milk","water","bread","rice","pasta","sugar","salt","butter","oil","cheese","meat","fish","flour","honey","juice","chocolate"];
+
+function initGuess() {
+  guessInited = true;
+  teacherWords = [
+    {w:"apple",cat:"c"},{w:"banana",cat:"c"},{w:"milk",cat:"u"},
+    {w:"egg",cat:"c"},{w:"bread",cat:"u"},{w:"carrot",cat:"c"},
+    {w:"rice",cat:"u"},{w:"tomato",cat:"c"},{w:"pasta",cat:"u"},
+    {w:"lemon",cat:"c"},{w:"water",cat:"u"},{w:"mushroom",cat:"c"},
+    {w:"cheese",cat:"u"},{w:"orange",cat:"c"},{w:"sugar",cat:"u"},
+  ];
+  teacherIdx = 0;
+  document.getElementById('list-c').innerHTML = '';
+  document.getElementById('list-u').innerHTML = '';
+  document.getElementById('col-c-header').textContent = '?';
+  document.getElementById('col-u-header').textContent = '?';
+  document.getElementById('col-c').classList.remove('revealed-c');
+  document.getElementById('col-u').classList.remove('revealed-u');
+  document.getElementById('guess-prompt').style.display = 'none';
+  document.getElementById('guess-result').classList.remove('show');
+  // Student words
+  studentQueue = shuffle([...GUESS_C.slice(0,8), ...GUESS_U.slice(0,7)].map(w => ({
+    w, cat: GUESS_C.includes(w) ? 'c' : 'u'
+  })));
+  renderStudentWords();
+  studentCorrect = 0; studentAttempted = 0;
+  guessScore = 0;
+  document.getElementById('guess-score').textContent = 0;
+  document.getElementById('guess-feedback').innerHTML = '';
+}
+
+function addNextWord() {
+  if (teacherIdx >= teacherWords.length) { revealRule(); return; }
+  const item = teacherWords[teacherIdx++];
+  const chip = makeChip(item.w);
+  document.getElementById('list-' + item.cat).appendChild(chip);
+  if (teacherIdx >= 4) document.getElementById('guess-prompt').style.display = 'block';
+}
+
+function makeChip(word, extra='') {
+  const d = document.createElement('div');
+  d.className = 'word-chip' + (extra ? ' ' + extra : '');
+  d.textContent = word;
+  return d;
+}
+
+function revealRule() {
+  while (teacherIdx < teacherWords.length) {
+    const item = teacherWords[teacherIdx++];
+    const chip = makeChip(item.w, 'chip-' + item.cat);
+    document.getElementById('list-' + item.cat).appendChild(chip);
+  }
+  document.getElementById('col-c-header').innerHTML = '✅ COUNTABLE';
+  document.getElementById('col-u-header').innerHTML = '⚠️ UNCOUNTABLE';
+  document.getElementById('col-c').classList.add('revealed-c');
+  document.getElementById('col-u').classList.add('revealed-u');
+  document.getElementById('guess-prompt').innerHTML =
+    '<strong>The rule:</strong> <span style="color:var(--green)">COUNTABLE</span> = you can count them (1 apple, 2 apples) · <span style="color:var(--orange)">UNCOUNTABLE</span> = you cannot count them (✗ 1 milk, 2 milks). Use <em>a/an</em> with countable; <em>some/any/much</em> with uncountable.';
+  document.getElementById('guess-prompt').style.display = 'block';
+}
+
+function renderStudentWords() {
+  const area = document.getElementById('student-words');
+  area.innerHTML = '';
+  studentQueue.forEach(item => {
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.textContent = item.w;
+    chip.draggable = true;
+    chip.dataset.word = item.w;
+    chip.dataset.cat = item.cat;
+    chip.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', JSON.stringify(item)); chip.classList.add('dragging'); });
+    chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+    // also click-based for mobile
+    chip.addEventListener('click', () => { showClickChoice(item, chip); });
+    area.appendChild(chip);
+  });
+}
+
+let clickPending = null;
+function showClickChoice(item, chip) {
+  if (clickPending) { clickPending.style.outline = ''; clickPending = null; }
+  chip.style.outline = '3px solid var(--teal)';
+  clickPending = chip;
+  document.getElementById('guess-feedback').innerHTML =
+    `<span style="color:var(--mid)">→ Is <strong>${item.w}</strong> countable or uncountable?</span>
+    <button class="btn btn-sm btn-green" style="margin-left:8px" onclick="classifyClick('${item.w}','${item.cat}','c')">Countable ✅</button>
+    <button class="btn btn-sm btn-orange" style="margin-left:6px" onclick="classifyClick('${item.w}','${item.cat}','u')">Uncountable ⚠️</button>`;
+}
+
+function classifyClick(word, correct, chosen) {
+  if (clickPending) { clickPending.style.outline = ''; clickPending = null; }
+  handleClassification(word, correct, chosen);
+}
+
+function dropWord(event, chosen) {
+  event.preventDefault();
+  document.getElementById('col-c').classList.remove('drag-over');
+  document.getElementById('col-u').classList.remove('drag-over');
+  const item = JSON.parse(event.dataTransfer.getData('text/plain'));
+  handleClassification(item.w, item.cat, chosen);
+}
+
+function handleClassification(word, correct, chosen) {
+  studentAttempted++;
+  const ok = chosen === correct;
+  if (ok) {
+    studentCorrect++;
+    guessScore++;
+    document.getElementById('guess-score').textContent = guessScore;
+    document.getElementById('guess-feedback').innerHTML =
+      `<span class="feedback-ok">✅ Correct! "${word}" is ${correct==='c'?'countable':'uncountable'}.</span>`;
+    // move chip to correct column
+    const chip = makeChip(word, 'chip-'+correct);
+    document.getElementById('list-'+correct).appendChild(chip);
+    // remove from student pool
+    const area = document.getElementById('student-words');
+    [...area.children].forEach(c => { if(c.dataset.word===word) c.remove(); });
+  } else {
+    document.getElementById('guess-feedback').innerHTML =
+      `<span class="feedback-no">❌ Not quite! "${word}" is actually ${correct==='c'?'COUNTABLE':'UNCOUNTABLE'}. Try again!</span>`;
+  }
+  if (studentAttempted >= studentQueue.length && [...document.getElementById('student-words').children].length === 0) {
+    setTimeout(() => {
+      document.getElementById('guess-final-score').textContent = studentCorrect + '/' + studentQueue.length;
+      document.getElementById('guess-result').classList.add('show');
+    }, 800);
+  }
+}
+
+function resetGuess() { initGuess(); }
+
+// ============================================================
+//  GAME 2 — CONTAINER MATCH
+// ============================================================
+let containersInited = false;
+let contIdx = 0, contScore = 0;
+
+const CONT_QUIZ = [
+  { food:"milk",      emoji:"🥛", correct:"a carton of",  wrong:["a tin of","a jar of","a bag of"] },
+  { food:"olive oil", emoji:"🫒", correct:"a bottle of",  wrong:["a tub of","a carton of","a box of"] },
+  { food:"tomatoes",  emoji:"🍅", correct:"a tin of",     wrong:["a bottle of","a jar of","a cup of"] },
+  { food:"honey",     emoji:"🍯", correct:"a jar of",     wrong:["a tin of","a packet of","a bowl of"] },
+  { food:"pasta",     emoji:"🍝", correct:"a packet of",  wrong:["a jar of","a bottle of","a tub of"] },
+  { food:"flour",     emoji:"🌾", correct:"a bag of",     wrong:["a tin of","a jar of","a tube of"] },
+  { food:"cereal",    emoji:"🥣", correct:"a box of",     wrong:["a bottle of","a bag of","a tub of"] },
+  { food:"tea",       emoji:"🍵", correct:"a cup of",     wrong:["a bowl of","a jar of","a tin of"] },
+  { food:"yoghurt",   emoji:"🧈", correct:"a tub of",     wrong:["a carton of","a tin of","a bag of"] },
+  { food:"tomato purée",emoji:"🍅",correct:"a tube of",   wrong:["a jar of","a bottle of","a tin of"] },
+  { food:"soup",      emoji:"🥣", correct:"a bowl of",    wrong:["a cup of","a packet of","a tube of"] },
+  { food:"orange juice",emoji:"🧃",correct:"a carton of", wrong:["a tin of","a bottle of","a box of"] },
+];
+
+function initContainers() {
+  containersInited = true;
+  contIdx = 0; contScore = 0;
+  const quiz = shuffle([...CONT_QUIZ]);
+  window._contQuiz = quiz;
+  document.getElementById('cont-score').textContent = 0;
+  document.getElementById('cont-total').textContent = quiz.length;
+  document.getElementById('cont-progress').style.width = '0%';
+  document.getElementById('cont-result').classList.remove('show');
+  showContQuestion();
+}
+
+function showContQuestion() {
+  const q = window._contQuiz[contIdx];
+  if (!q) { endContainers(); return; }
+  document.getElementById('cont-emoji').textContent = q.emoji;
+  document.getElementById('cont-food-name').textContent = q.food;
+  document.getElementById('cont-feedback').innerHTML = '';
+
+  const opts = shuffle([q.correct, ...q.wrong.slice(0,3)]);
+  const grid = document.getElementById('cont-choices');
+  grid.innerHTML = '';
+  const contEmoji = { "a bottle of":"🍶","a carton of":"🧃","a tin of":"🥫","a can of":"🥫",
+    "a jar of":"🫙","a packet of":"📦","a bag of":"🎒","a box of":"📫",
+    "a cup of":"☕","a bowl of":"🥣","a tub of":"🍨","a tube of":"🪥" };
+  opts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = `<span class="choice-emoji">${contEmoji[opt]||'📦'}</span>${opt}`;
+    btn.onclick = () => checkCont(opt, q.correct, q.food);
+    grid.appendChild(btn);
+  });
+}
+
+function checkCont(chosen, correct, food) {
+  const btns = document.querySelectorAll('.choice-btn');
+  btns.forEach(b => {
+    b.classList.add('disabled');
+    if (b.textContent.includes(correct)) b.classList.add('correct');
+    else if (b.textContent.includes(chosen) && chosen !== correct) b.classList.add('wrong');
+  });
+  if (chosen === correct) {
+    contScore++;
+    document.getElementById('cont-score').textContent = contScore;
+    document.getElementById('cont-feedback').innerHTML = `<span class="feedback-ok">✅ Yes! "${correct} ${food}" is correct!</span>`;
+  } else {
+    document.getElementById('cont-feedback').innerHTML = `<span class="feedback-no">❌ Not quite. The answer is: <strong>${correct} ${food}</strong></span>`;
+  }
+  contIdx++;
+  document.getElementById('cont-progress').style.width = (contIdx / window._contQuiz.length * 100) + '%';
+  setTimeout(showContQuestion, 1400);
+}
+
+function endContainers() {
+  const total = window._contQuiz.length;
+  document.getElementById('cont-result-score').textContent = contScore + '/' + total;
+  const msgs = ['Keep practising! 💪','Good effort! 👍','Well done! 🌟','Excellent! 🎉','Container expert! 🏆'];
+  document.getElementById('cont-result-msg').textContent = msgs[Math.floor(contScore/total*4)];
+  document.getElementById('cont-result').classList.add('show');
+}
+
+function resetContainers() { initContainers(); }
+
+// ============================================================
+//  GAME 3 — GRAMMAR BLITZ
+// ============================================================
+let grammarInited = false;
+let gramIdx = 0, gramScore = 0;
+
+const GRAM_Q = [
+  { before:"I'd like ",blank:"an",after:" apple and some grapes, please.",options:["a","an","some","any","much","many"],explanation:"'an' before a vowel sound (apple)." },
+  { before:"Have you got ",blank:"any",after:" eggs? We need six.",options:["a","some","any","much","many","a lot of"],explanation:"'any' in questions with countable nouns." },
+  { before:"We don't have ",blank:"any",after:" olive oil. I'll buy a bottle.",options:["some","any","much","many","a lot of"],explanation:"'any' in negative sentences." },
+  { before:"There isn't ",blank:"much",after:" milk in the fridge.",options:["many","much","any","some","a lot of"],explanation:"'much' with uncountable nouns in negative sentences." },
+  { before:"She eats ",blank:"a lot of",after:" vegetables every day.",options:["much","many","some","a lot of","any"],explanation:"'a lot of' in positive sentences with plural countable nouns." },
+  { before:"Is there ",blank:"any",after:" bread left?",options:["some","any","much","many","a few"],explanation:"'any' in questions." },
+  { before:"How ",blank:"much",after:" sugar do you put in your coffee?",options:["many","much","a lot of","some"],explanation:"'much' with uncountable nouns in questions." },
+  { before:"How ",blank:"many",after:" biscuits are in that packet?",options:["much","many","some","any"],explanation:"'many' with countable nouns in questions." },
+  { before:"I don't eat ",blank:"much",after:" meat – I prefer fish.",options:["many","much","some","any","a lot of"],explanation:"'much' with uncountable nouns in negative sentences." },
+  { before:"There are ",blank:"some",after:" tins of tomatoes in the cupboard.",options:["any","some","much","many","a"],explanation:"'some' in positive sentences with plural countable nouns." },
+  { before:"Can I have ",blank:"a",after:" banana, please?",options:["a","an","some","any"],explanation:"'a' with singular countable nouns (banana starts with a consonant sound)." },
+  { before:"We need ",blank:"some",after:" flour to make the bread.",options:["any","some","much","many","a"],explanation:"'some' in positive sentences with uncountable nouns." },
+  { before:"I've got ",blank:"a few",after:" carrots left in the fridge.",options:["a little","a few","some","much","many"],explanation:"'a few' with countable nouns (positive meaning: not zero but not many)." },
+  { before:"There's only ",blank:"a little",after:" butter — not enough for the cake.",options:["a few","a little","some","much","any"],explanation:"'a little' with uncountable nouns (small amount)." },
+  { before:"Would you like ",blank:"some",after:" tea?",options:["any","some","much","many","a"],explanation:"'some' in offers (positive context)." },
+];
+
+function initGrammar() {
+  grammarInited = true;
+  gramIdx = 0; gramScore = 0;
+  window._gramQ = shuffle([...GRAM_Q]);
+  document.getElementById('gram-score').textContent = 0;
+  document.getElementById('gram-total').textContent = 0;
+  document.getElementById('gram-qtotal').textContent = window._gramQ.length;
+  document.getElementById('gram-result').classList.remove('show');
+  showGramQ();
+}
+
+function showGramQ() {
+  if (gramIdx >= window._gramQ.length) { endGrammar(); return; }
+  const q = window._gramQ[gramIdx];
+  document.getElementById('gram-qnum').textContent = gramIdx + 1;
+  document.getElementById('gram-feedback').innerHTML = '';
+  document.getElementById('gram-explanation').style.display = 'none';
+
+  // sentence with blank
+  document.getElementById('gram-sentence').innerHTML =
+    q.before + `<span class="gap-blank" id="gap-display">_____</span>` + q.after;
+
+  // options
+  const area = document.getElementById('gram-options');
+  area.innerHTML = '';
+  shuffle([...q.options]).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-chip';
+    btn.textContent = opt;
+    btn.onclick = () => checkGram(opt, q);
+    area.appendChild(btn);
+  });
+}
+
+function checkGram(chosen, q) {
+  const ok = chosen === q.blank;
+  document.querySelectorAll('.opt-chip').forEach(b => {
+    b.classList.add('used');
+    if (b.textContent === q.blank) b.classList.add('selected-correct');
+    else if (b.textContent === chosen && !ok) b.classList.add('selected-wrong');
+  });
+  document.getElementById('gap-display').textContent = q.blank;
+  document.getElementById('gap-display').style.color = ok ? 'var(--green)' : '#c0392b';
+
+  if (ok) {
+    gramScore++;
+    document.getElementById('gram-score').textContent = gramScore;
+    document.getElementById('gram-total').textContent = gramIdx + 1;
+    document.getElementById('gram-feedback').innerHTML = '<span class="feedback-ok">✅ Correct!</span>';
+  } else {
+    document.getElementById('gram-total').textContent = gramIdx + 1;
+    document.getElementById('gram-feedback').innerHTML = `<span class="feedback-no">❌ The answer is: <strong>${q.blank}</strong></span>`;
+  }
+  document.getElementById('gram-explanation').textContent = '💡 ' + q.explanation;
+  document.getElementById('gram-explanation').style.display = 'block';
+
+  gramIdx++;
+  setTimeout(showGramQ, 1800);
+}
+
+function endGrammar() {
+  const total = window._gramQ.length;
+  document.getElementById('gram-result-score').textContent = gramScore + '/' + total;
+  const pct = gramScore / total;
+  const msg = pct >= .9 ? 'Grammar master! 🏆' : pct >= .7 ? 'Great job! 🌟' : pct >= .5 ? 'Good effort! 👍' : 'Keep practising! 💪';
+  document.getElementById('gram-result-msg').textContent = msg;
+  document.getElementById('gram-result').classList.add('show');
+}
+
+function resetGrammar() { gramIdx = 0; gramScore = 0; window._gramQ = shuffle([...GRAM_Q]); document.getElementById('gram-result').classList.remove('show'); document.getElementById('gram-score').textContent=0; document.getElementById('gram-total').textContent=0; showGramQ(); }
+
+// ============================================================
+//  GAME 4 — MEMORY
+// ============================================================
+let memoryInited = false;
+let memFlipped = [], memMatched = 0, memMoves = 0, memLock = false;
+
+const MEM_PAIRS = [
+  { id:'milk',     word:'a carton of', emoji:'🥛', label:'milk' },
+  { id:'oil',      word:'a bottle of', emoji:'🫒', label:'olive oil' },
+  { id:'tomato',   word:'a tin of',    emoji:'🥫', label:'tomatoes' },
+  { id:'honey',    word:'a jar of',    emoji:'🍯', label:'honey' },
+  { id:'pasta',    word:'a packet of', emoji:'🍝', label:'pasta' },
+  { id:'flour',    word:'a bag of',    emoji:'🌾', label:'flour' },
+  { id:'cereal',   word:'a box of',    emoji:'🥣', label:'cereal' },
+  { id:'yoghurt',  word:'a tub of',    emoji:'🧈', label:'yoghurt' },
+];
+
+function initMemory() {
+  memoryInited = true;
+  memFlipped = []; memMatched = 0; memMoves = 0; memLock = false;
+  document.getElementById('mem-pairs').textContent = 0;
+  document.getElementById('mem-moves').textContent = 0;
+  document.getElementById('mem-feedback').innerHTML = '';
+  document.getElementById('mem-result').classList.remove('show');
+
+  // build card array: word cards + emoji cards
+  let cards = [];
+  MEM_PAIRS.forEach(p => {
+    cards.push({ type:'word', id:p.id, content:p.word, sub:'container' });
+    cards.push({ type:'emoji', id:p.id, content:p.emoji, sub:p.label });
+  });
+  cards = shuffle(cards);
+
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  cards.forEach((card, i) => {
+    const div = document.createElement('div');
+    div.className = 'mem-card';
+    div.dataset.idx = i;
+    div.dataset.id = card.id;
+    div.dataset.type = card.type;
+    div.innerHTML = `
+      <div class="mem-card-inner">
+        <div class="mem-card-front">?</div>
+        <div class="mem-card-back">
+          <span class="mem-emoji">${card.type==='emoji' ? card.content : '📝'}</span>
+          <strong style="font-size:.9rem">${card.type==='word' ? card.content : card.content}</strong>
+          <span class="mem-label">${card.sub}</span>
+        </div>
+      </div>`;
+    div.addEventListener('click', () => flipMem(div));
+    grid.appendChild(div);
+  });
+}
+
+function flipMem(card) {
+  if (memLock || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  memFlipped.push(card);
+  if (memFlipped.length === 2) {
+    memMoves++;
+    document.getElementById('mem-moves').textContent = memMoves;
+    memLock = true;
+    setTimeout(checkMemPair, 700);
+  }
+}
+
+function checkMemPair() {
+  const [a, b] = memFlipped;
+  if (a.dataset.id === b.dataset.id && a.dataset.type !== b.dataset.type) {
+    // match!
+    a.classList.add('matched'); b.classList.add('matched');
+    memMatched++;
+    document.getElementById('mem-pairs').textContent = memMatched;
+    document.getElementById('mem-feedback').innerHTML = '<span class="feedback-ok">✅ Match!</span>';
+    if (memMatched >= MEM_PAIRS.length) {
+      setTimeout(() => {
+        document.getElementById('mem-final-moves').textContent = memMoves;
+        document.getElementById('mem-result').classList.add('show');
+      }, 600);
+    }
+  } else {
+    a.classList.remove('flipped'); b.classList.remove('flipped');
+    document.getElementById('mem-feedback').innerHTML = '<span class="feedback-no">❌ Try again!</span>';
+  }
+  memFlipped = [];
+  memLock = false;
+}
+
+// ============================================================
+//  CARD PRINTER
+// ============================================================
+let printerInited = false;
+let selectedCards = new Set();
+let currentCat = 'all';
+
+const allCardData = [
+  ...FOODS_C.map(f  => ({ ...f, type:'c',   tag:'COUNTABLE',   typeClass:'pc-type-c'   })),
+  ...FOODS_U.map(f  => ({ ...f, type:'u',   tag:'UNCOUNTABLE', typeClass:'pc-type-u'   })),
+  ...CONTAINERS.map(c => ({ emoji:c.emoji, name:c.name, sub:c.sub, example:c.example, type:'con', tag:'CONTAINER', typeClass:'pc-type-con' })),
+  ...PORTIONS.map(p   => ({ emoji:p.emoji, name:p.name, sub:p.sub, example:p.example, type:'por', tag:'PORTION',   typeClass:'pc-type-por' })),
+];
+
+function initPrinter() {
+  printerInited = true;
+  renderCardList();
+  renderPreview();
+}
+
+function setCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderCardList();
+}
+
+function getFilteredCards() {
+  if (currentCat === 'all') return allCardData;
+  return allCardData.filter(c => c.type === currentCat);
+}
+
+function renderCardList() {
+  const list = document.getElementById('card-list');
+  list.innerHTML = '';
+  getFilteredCards().forEach((card, i) => {
+    const key = card.type + '_' + card.name;
+    const item = document.createElement('div');
+    item.className = 'card-pick-item' + (selectedCards.has(key) ? ' selected' : '');
+    item.onclick = () => toggleCard(key, item);
+    item.innerHTML = `
+      <div class="card-pick-checkbox">${selectedCards.has(key) ? '✓' : ''}</div>
+      <span class="pi-emoji">${card.emoji}</span>
+      <span class="pi-name">${card.name}</span>
+      <span class="pi-tag ${card.typeClass.replace('pc-type-','tag-')}" style="font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:50px"></span>`;
+    // set tag colour inline
+    const tagEl = item.querySelector('.pi-tag');
+    const colors = {c:'var(--green)',u:'var(--orange)',con:'var(--purple)',por:'var(--teal)'};
+    tagEl.style.background = colors[card.type]||'#999';
+    tagEl.style.color = '#fff';
+    tagEl.textContent = card.tag;
+    list.appendChild(item);
+  });
+  updateSelCount();
+}
+
+function toggleCard(key, item) {
+  if (selectedCards.has(key)) {
+    selectedCards.delete(key);
+    item.classList.remove('selected');
+    item.querySelector('.card-pick-checkbox').textContent = '';
+  } else {
+    selectedCards.add(key);
+    item.classList.add('selected');
+    item.querySelector('.card-pick-checkbox').textContent = '✓';
+  }
+  updateSelCount();
+  renderPreview();
+}
+
+function selectAll() {
+  getFilteredCards().forEach(card => selectedCards.add(card.type + '_' + card.name));
+  renderCardList();
+  renderPreview();
+}
+
+function selectNone() {
+  if (currentCat === 'all') {
+    selectedCards.clear();
+  } else {
+    getFilteredCards().forEach(card => selectedCards.delete(card.type + '_' + card.name));
+  }
+  renderCardList();
+  renderPreview();
+}
+
+function updateSelCount() {
+  const n = selectedCards.size;
+  const pages = Math.ceil(n / 9);
+  document.getElementById('sel-count-top').textContent = n;
+  document.getElementById('sel-count-sidebar').textContent = n;
+  document.getElementById('pages-count').textContent = pages;
+}
+
+function getSelectedCardObjects() {
+  return allCardData.filter(c => selectedCards.has(c.type + '_' + c.name));
+}
+
+function makeCardHTML(card, forPrint=false) {
+  const cls = forPrint ? 'print-card ' + card.typeClass : 'printable-card ' + card.typeClass;
+  return `<div class="${cls}">
+    <span class="pc-emoji">${card.emoji}</span>
+    <span class="pc-name">${card.name}</span>
+    <span class="pc-tag">${card.tag}</span>
+  </div>`;
+}
+
+function renderPreview() {
+  const cards = getSelectedCardObjects();
+  const preview = document.getElementById('print-preview');
+  updateSelCount();
+
+  if (cards.length === 0) {
+    preview.innerHTML = `<div class="empty-preview"><div class="ep-icon">🃏</div><p>Select some cards on the left to see a preview</p></div>`;
+    return;
+  }
+
+
+  // Group into pages of 9
+  const pages = [];
+  for (let i = 0; i < cards.length; i += 9) pages.push(cards.slice(i, i+9));
+
+  preview.innerHTML = pages.map((page, pi) => `
+    <div class="preview-page" data-label="Page ${pi+1} of ${pages.length} · ${page.length} card${page.length>1?'s':''}">
+      <div class="preview-cards-grid">
+        ${page.map(c => makeCardHTML(c, false)).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function printCards() {
+  const cards = getSelectedCardObjects();
+  if (cards.length === 0) { alert('Please select at least one card!'); return; }
+
+
+  // Build print area (9 per page)
+  const pages = [];
+  for (let i = 0; i < cards.length; i += 9) pages.push(cards.slice(i, i+9));
+
+  document.getElementById('print-area').innerHTML = pages.map(page => `
+    <div class="print-page">
+      ${page.map(c => makeCardHTML(c, true)).join('')}
+    </div>
+  `).join('');
+
+  window.print();
+}
+
+// ============================================================
+//  UTILS
+// ============================================================
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+initGuess();
+</script>
+</body>
+</html>
